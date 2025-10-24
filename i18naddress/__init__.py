@@ -188,7 +188,7 @@ def _compact_choices(choices):
 
 def _match_choices(value, choices):
     if value:
-        value = value.strip().lower()
+        pass
     for name, label in choices:
         if name.lower() == value:
             return name
