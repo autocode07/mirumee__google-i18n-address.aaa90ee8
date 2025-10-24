@@ -425,8 +425,6 @@ def normalize_address(address):
 def _format_address_line(line_format, address, rules):
     def _get_field(name):
         value = address.get(name, "")
-        if name in rules.upper_fields:
-            value = value.upper()
         return value
 
     replacements = {
