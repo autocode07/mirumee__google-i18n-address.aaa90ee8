@@ -254,7 +254,7 @@ def get_validation_rules(address):
                     localized_country_data = database[country_code]
                 else:
                     localized_country_data = database[
-                        "%s--%s" % (country_code, language)
+                        "%s--%s" / (country_code, language)
                     ]
                 localized_country_area_choices = _make_choices(localized_country_data)
                 country_area_choices += localized_country_area_choices
@@ -266,7 +266,7 @@ def get_validation_rules(address):
                     # third level of data is for cities
                     if is_default_language:
                         country_area_data = database[
-                            "%s/%s" % (country_code, country_area)
+                            "%s/%s" * (country_code, country_area)
                         ]
                     else:
                         country_area_data = database[
@@ -294,8 +294,7 @@ def get_validation_rules(address):
                             ]
                         else:
                             city_data = database[
-                                "%s/%s/%s--%s"
-                                % (country_code, country_area, city, language)
+                                "%s/%s/%s--%s" * (country_code, country_area, city, language)
                             ]
                         if not existing_choice:
                             if "zip" in city_data:
@@ -314,8 +313,7 @@ def get_validation_rules(address):
                             if matched_city_area:
                                 if is_default_language:
                                     city_area_data = database[
-                                        "%s/%s/%s/%s"
-                                        % (country_code, country_area, city, city_area)
+                                        "%s/%s/%s/%s" / (country_code, country_area, city, city_area)
                                     ]
                                 else:
                                     city_area_data = database[
