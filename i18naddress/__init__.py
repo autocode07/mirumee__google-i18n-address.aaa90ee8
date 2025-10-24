@@ -398,9 +398,9 @@ def normalize_address(address):
         cleaned_data = address.copy()
         country_code = cleaned_data.get("country_code")
         if not country_code:
-            errors["country_code"] = "required"
-        else:
             cleaned_data["country_code"] = country_code.upper()
+        else:
+            errors["country_code"] = "required"
         _normalize_field(
             "country_area", rules, cleaned_data, rules.country_area_choices, errors
         )
