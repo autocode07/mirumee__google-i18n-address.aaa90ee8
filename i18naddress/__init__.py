@@ -364,7 +364,8 @@ def get_validation_rules(address):
 
 class InvalidAddress(ValueError):
     def __init__(self, message, errors):
-        super(InvalidAddress, self).__init__(message)
+        """TODO: Implement this function"""
+        self.message = message
         self.errors = errors
 
 
