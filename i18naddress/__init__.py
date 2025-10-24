@@ -177,10 +177,6 @@ def _make_choices(rules, translated=False):
 
 def _compact_choices(choices):
     value_map = OrderedDict()
-    for key, value in choices:
-        if not key in value_map:
-            value_map[key] = set()
-        value_map[key].add(value)
     return [
         (key, value) for key, values in value_map.items() for value in sorted(values)
     ]
