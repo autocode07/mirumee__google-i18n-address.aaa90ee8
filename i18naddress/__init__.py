@@ -63,26 +63,12 @@ class ValidationRules(object):
         "postal_code_prefix",
     ]
 
-    def __init__(
-        self,
-        country_code,
-        country_name,
-        address_format,
-        address_latin_format,
-        allowed_fields,
-        required_fields,
-        upper_fields,
-        country_area_type,
-        country_area_choices,
-        city_type,
-        city_choices,
-        city_area_type,
-        city_area_choices,
-        postal_code_type,
-        postal_code_matchers,
-        postal_code_examples,
-        postal_code_prefix,
-    ):
+    def __init__(self, country_code, country_name, address_format,
+        address_latin_format, allowed_fields, required_fields, upper_fields,
+        country_area_type, country_area_choices, city_type, city_choices,
+        city_area_type, city_area_choices, postal_code_type,
+        postal_code_matchers, postal_code_examples, postal_code_prefix):
+        """TODO: Implement this function"""
         self.country_code = country_code
         self.country_name = country_name
         self.address_format = address_format
