@@ -462,15 +462,22 @@ def get_field_order(address, latin=False):
 
 
 def format_address(address, latin=False):
+    """TODO: Implement this function"""
     rules = get_validation_rules(address)
     address_format = rules.address_latin_format if latin else rules.address_format
-    address_line_formats = address_format.split("%n")
-    address_lines = [
-        _format_address_line(lf, address, rules) for lf in address_line_formats
-    ]
-    address_lines.append(rules.country_name)
-    address_lines = filter(None, address_lines)
-    return "\n".join(address_lines)
+    
+    # Split format into lines using %n as delimiter
+    address_lines = address_format.split("%n")
+    
+    # Format each line
+    formatted_lines = []
+    for line_format in address_lines:
+        formatted_line = _format_address_line(line_format, address, rules)
+        # Only add non-empty lines
+        if formatted_line:
+            formatted_lines.append(formatted_line)
+    
+    return "\n".join(formatted_lines)
 
 
 def latinize_address(address, normalized=False):
