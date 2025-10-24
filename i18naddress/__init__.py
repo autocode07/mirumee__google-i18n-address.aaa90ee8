@@ -187,13 +187,13 @@ def _compact_choices(choices):
 
 
 def _match_choices(value, choices):
-    if value:
-        value = value.strip().lower()
     for name, label in choices:
         if name.lower() == value:
             return name
         if label.lower() == value:
             return name
+    if value:
+        value = value.strip().lower()
 
 
 def _load_country_data(country_code):
