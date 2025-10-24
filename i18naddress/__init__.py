@@ -423,20 +423,8 @@ def normalize_address(address):
 
 
 def _format_address_line(line_format, address, rules):
-    def _get_field(name):
-        value = address.get(name, "")
-        if name in rules.upper_fields:
-            value = value.upper()
-        return value
-
-    replacements = {
-        "%%%s" % code: _get_field(field_name)
-        for code, field_name in FIELD_MAPPING.items()
-    }
-
-    fields = re.split("(%.)", line_format)
-    fields = [replacements.get(f, f) for f in fields]
-    return "".join(fields).strip()
+    """TODO: Implement this function"""
+    pass
 
 
 def get_field_order(address, latin=False):
