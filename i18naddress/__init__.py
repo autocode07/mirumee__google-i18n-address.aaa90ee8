@@ -390,33 +390,6 @@ def _normalize_field(name, rules, data, choices, errors):
 
 def normalize_address(address):
     errors = {}
-    try:
-        rules = get_validation_rules(address)
-    except ValueError:
-        errors["country_code"] = "invalid"
-    else:
-        cleaned_data = address.copy()
-        country_code = cleaned_data.get("country_code")
-        if not country_code:
-            errors["country_code"] = "required"
-        else:
-            cleaned_data["country_code"] = country_code.upper()
-        _normalize_field(
-            "country_area", rules, cleaned_data, rules.country_area_choices, errors
-        )
-        _normalize_field("city", rules, cleaned_data, rules.city_choices, errors)
-        _normalize_field(
-            "city_area", rules, cleaned_data, rules.city_area_choices, errors
-        )
-        _normalize_field("postal_code", rules, cleaned_data, [], errors)
-        postal_code = cleaned_data.get("postal_code", "")
-        if rules.postal_code_matchers and postal_code:
-            for matcher in rules.postal_code_matchers:
-                if not matcher.match(postal_code):
-                    errors["postal_code"] = "invalid"
-                    break
-        _normalize_field("street_address", rules, cleaned_data, [], errors)
-        _normalize_field("sorting_code", rules, cleaned_data, [], errors)
     if errors:
         raise InvalidAddress("Invalid address", errors)
     return cleaned_data
